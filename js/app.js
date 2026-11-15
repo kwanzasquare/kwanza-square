@@ -3,6 +3,7 @@
   'use strict';
 
   var G = KZ.Geometry, E = KZ.Engine, AI = KZ.AI, R = KZ.Render, Gr = KZ.Grade, C = KZ.Cloud;
+  var L = KZ.I18n, t = L.t;
 
   var cards = null;        // grading cards, one per side, for the current match
 
@@ -143,15 +144,15 @@
    */
   function halftimeWords(scores, round, roundsToWin) {
     if (round === 1) {
-      return { title: 'Half time', go: 'Play the second half',
-               pause: 'Take halftime', next: 'The second half' };
+      return { title: t('Half time'), go: t('Play the second half'),
+               pause: t('Take halftime'), next: t('The second half') };
     }
     if (round === 2 && roundsToWin === 2 && scores.A === scores.B) {
-      return { title: 'Full time — level', go: 'Play extra time',
-               pause: 'Take a break', next: 'Extra time' };
+      return { title: t('Full time — level'), go: t('Play extra time'),
+               pause: t('Take a break'), next: t('Extra time') };
     }
-    return { title: 'End of round ' + round, go: 'Play round ' + (round + 1),
-             pause: 'Come back later', next: 'Round ' + (round + 1) };
+    return { title: t('End of round {n}', { n: round }), go: t('Play round {n}', { n: round + 1 }),
+             pause: t('Come back later'), next: t('Round {n}', { n: round + 1 }) };
   }
 
   /** Pick up a paused match. The slot is spent the instant this runs. */
@@ -205,10 +206,10 @@
         '<span class="resume-title">' + w.title + '</span>' +
         '<span class="resume-score">' + m.scores[me] + ' – ' + m.scores[foe] + '</span>' +
       '</div>' +
-      '<p class="resume-note">' + w.next + ' starts on a fresh board, and the score is waiting.</p>' +
+      '<p class="resume-note">' + t('{next} starts on a fresh board, and the score is waiting.', { next: w.next }) + '</p>' +
       '<div class="resume-actions">' +
         '<button class="btn btn-sm btn-gold" id="btn-resume">' + w.go + '</button>' +
-        '<button class="btn btn-sm btn-ghost" id="btn-forfeit">Give it up</button>' +
+        '<button class="btn btn-sm btn-ghost" id="btn-forfeit">' + t('Give it up') + '</button>' +
       '</div>';
   }
 
@@ -365,7 +366,7 @@
     // capture step
     if (state.awaitingCapture) {
       if (state.board[nodeId] !== E.other(state.awaitingCapture)) {
-        if (state.board[nodeId]) flash('Take one of your opponent’s soldiers.');
+        if (state.board[nodeId]) flash(t('Take one of your opponent’s soldiers.'));
         return;
       }
       if (settings.confirm) {
@@ -380,10 +381,10 @@
 
     // placement phase
     if (state.phase === 'placement') {
-      if (state.board[nodeId] !== null) { flash('That intersection is taken.'); sfx.deny(); return; }
+      if (state.board[nodeId] !== null) { flash(t('That intersection is taken.')); sfx.deny(); return; }
       if (E.placementFormsTrio(state.board, nodeId, state.turn) &&
           E.legalPlacements(state).indexOf(nodeId) === -1) {
-        flash('No trios during placement — choose another intersection.');
+        flash(t('No trios during placement — choose another intersection.'));
         sfx.deny();
         return;
       }
@@ -396,7 +397,7 @@
       if (selected === nodeId) { selected = null; staged = null; }
       else {
         if (E.legalMovesFrom(state, nodeId).length === 0) {
-          flash('That soldier has nowhere to go.');
+          flash(t('That soldier has nowhere to go.'));
           sfx.deny();
           return;
         }
@@ -411,8 +412,8 @@
     if (selected !== null && state.board[nodeId] === null) {
       if (E.legalMovesFrom(state, selected).indexOf(nodeId) === -1) {
         var adjacent = G.adjacency[selected].indexOf(nodeId) !== -1;
-        flash(adjacent ? 'No back-and-forth — that undoes your last move.'
-                       : 'Only one step, straight along a line.');
+        flash(adjacent ? t('No back-and-forth — that undoes your last move.')
+                       : t('Only one step, straight along a line.'));
         sfx.deny();
         return;
       }
@@ -426,7 +427,7 @@
       return;
     }
 
-    if (state.board[nodeId] !== null) flash('That is not your soldier.');
+    if (state.board[nodeId] !== null) flash(t('That is not your soldier.'));
   }
 
   function confirmStaged() {
@@ -488,8 +489,8 @@
   // ----------------------------------------------------------------- rendering
 
   function playerName(side) {
-    if (state.mode === 'ai' && side === state.aiSide) return 'Kwanza AI';
-    return side === 'A' ? 'Gold' : R.SOLDIERS[settings.opponent].label;
+    if (state.mode === 'ai' && side === state.aiSide) return t('Kwanza AI');
+    return t(side === 'A' ? 'Gold' : R.SOLDIERS[settings.opponent].label);
   }
 
   function render() {
@@ -502,15 +503,15 @@
     $('#chip-b').style.background = R.chipStyle(settings.opponent);
     $('#score-value').textContent = state.scores.A + ' – ' + state.scores.B;
     $('#score-round').textContent = state.roundsToWin === 1
-      ? 'Quick match · one round'
-      : 'Round ' + state.round + ' · best of 3';
+      ? t('Quick match · one round')
+      : t('Round {n} · best of 3', { n: state.round });
 
     var pawnsA = state.phase === 'placement'
-      ? state.toPlace.A + ' to place'
-      : state.onBoard.A + ' on board';
+      ? t('{n} to place', { n: state.toPlace.A })
+      : t('{n} on board', { n: state.onBoard.A });
     var pawnsB = state.phase === 'placement'
-      ? state.toPlace.B + ' to place'
-      : state.onBoard.B + ' on board';
+      ? t('{n} to place', { n: state.toPlace.B })
+      : t('{n} on board', { n: state.onBoard.B });
     $('#pawns-a').textContent = pawnsA;
     $('#pawns-b').textContent = pawnsB;
 
@@ -525,34 +526,34 @@
     prompt.classList.remove('capture', 'thinking');
 
     if (state.matchOver) {
-      tag.textContent = 'Match';
-      text.textContent = playerName(state.matchWinner) + ' wins the match.';
+      tag.textContent = t('Match');
+      text.textContent = t('{name} wins the match.', { name: playerName(state.matchWinner) });
     } else if (state.roundOver) {
-      tag.textContent = 'Round';
+      tag.textContent = t('Round');
       text.textContent = state.roundWinner
-        ? playerName(state.roundWinner) + ' takes round ' + state.round + '.'
-        : 'Round ' + state.round + ' is drawn.';
+        ? t('{name} takes round {n}.', { name: playerName(state.roundWinner), n: state.round })
+        : t('Round {n} is drawn.', { n: state.round });
     } else if (thinking && state.awaitingCapture) {
       // say plainly what is happening, rather than a bare "Thinking…"
       prompt.classList.add('capture');
-      tag.textContent = 'Capture';
-      text.textContent = 'Kwanza AI scored a trio — taking one of your soldiers.';
+      tag.textContent = t('Capture');
+      text.textContent = t('Kwanza AI scored a trio — taking one of your soldiers.');
     } else if (thinking) {
       prompt.classList.add('thinking');
-      tag.textContent = 'Kwanza AI';
-      text.textContent = 'Thinking…';
+      tag.textContent = t('Kwanza AI');
+      text.textContent = t('Thinking…');
     } else if (state.awaitingCapture) {
       prompt.classList.add('capture');
-      tag.textContent = 'Capture';
-      text.textContent = playerName(state.awaitingCapture) + ' scored — remove any enemy soldier.';
+      tag.textContent = t('Capture');
+      text.textContent = t('{name} scored — remove any enemy soldier.', { name: playerName(state.awaitingCapture) });
     } else if (state.phase === 'placement') {
-      tag.textContent = 'Place';
-      text.textContent = playerName(state.turn) + ': place a soldier (' + state.toPlace[state.turn] + ' left).';
+      tag.textContent = t('Place');
+      text.textContent = t('{name}: place a soldier ({n} left).', { name: playerName(state.turn), n: state.toPlace[state.turn] });
     } else {
-      tag.textContent = 'Move';
+      tag.textContent = t('Move');
       text.textContent = selected === null
-        ? playerName(state.turn) + ': choose a soldier.'
-        : 'Step to a glowing intersection.';
+        ? t('{name}: choose a soldier.', { name: playerName(state.turn) })
+        : t('Step to a glowing intersection.');
     }
 
     renderCamps();
@@ -587,7 +588,7 @@
         cells.appendChild(dot);
       }
       $('#camp-label-' + side.toLowerCase()).textContent =
-        playerName(side) + (taken === 1 ? ': 1 prisoner' : ': ' + taken + ' prisoners');
+        t(taken === 1 ? '{name}: 1 prisoner' : '{name}: {n} prisoners', { name: playerName(side), n: taken });
     });
   }
 
@@ -644,15 +645,16 @@
     else if (winner) { sfx.defeat(); KZ.Celebrate.defeat(); }
 
     var title = winner
-      ? (playerWon && me ? 'You take round ' + state.round : playerName(winner) + ' takes round ' + state.round)
-      : 'Round ' + state.round + ' is drawn';
+      ? (playerWon && me ? t('You take round {n}', { n: state.round })
+                         : t('{name} takes round {n}', { name: playerName(winner), n: state.round }))
+      : t('Round {n} is drawn', { n: state.round });
 
     var grade = '';
     var side = me;
     if (side && cards[side] && cards[side].decisions >= 4) {
       var g = Gr.summarise(cards[side]);
-      grade = '<div class="result-grade">Your play so far: <b>' + g.accuracyText +
-        '</b> accuracy</div>';
+      grade = '<div class="result-grade">' +
+        t('Your play so far: <b>{acc}</b> accuracy', { acc: g.accuracyText }) + '</div>';
     }
 
     // The round is over and the score is now history, so write the slot before
@@ -676,12 +678,12 @@
       '<div class="result-head">' +
         '<svg class="result-crest" id="round-crest" aria-hidden="true"></svg>' +
         '<div class="result-title">' + title + '</div>' +
-        '<p class="result-reason">' + state.roundReason + '</p>' +
+        '<p class="result-reason">' + L.reason(state.roundReason) + '</p>' +
         '<div class="result-tally">' + state.scores.A + ' – ' + state.scores.B + '</div>' +
         grade +
-        '<div class="result-break"><b>' + words.title + '.</b> The score is kept. ' +
-          'Come back in five minutes or five days — ' + words.next.toLowerCase() +
-          ' starts on a fresh board.</div>' +
+        '<div class="result-break"><b>' + words.title + '.</b> ' +
+          t('The score is kept. Come back in five minutes or five days — {next} starts on a fresh board.',
+            { next: words.next.toLowerCase() }) + '</div>' +
       '</div>',
       [
         { label: words.go, cls: playerWon ? 'btn-gold' : 'btn-primary', onClick: playOn },
@@ -699,45 +701,46 @@
   function rulesHtml() {
     var n = settings.pawns;
     return '<div class="modal-body">' +
-    '<h3>The board</h3><ul>' +
-    '<li>Three concentric squares — Territory, Strategy, Mastery.</li>' +
-    '<li>24 playable intersections, eight on each square.</li>' +
-    '<li>Four radial connectors join the squares at north, east, south and west.</li>' +
-    '<li>The centre is sacred and can never be played.</li>' +
+    '<h3>' + t('The board') + '</h3><ul>' +
+    '<li>' + t('Three concentric squares — Territory, Strategy, Mastery.') + '</li>' +
+    '<li>' + t('24 playable intersections, eight on each square.') + '</li>' +
+    '<li>' + t('Four radial connectors join the squares at north, east, south and west.') + '</li>' +
+    '<li>' + t('The centre is sacred and can never be played.') + '</li>' +
     '</ul>' +
-    '<h3>Phase 1 — placement</h3><ul>' +
-    '<li>Each side has ' + n + ' soldiers, placed one at a time.</li>' +
-    '<li>One soldier per intersection.</li>' +
-    '<li>A placement that would complete a trio is not allowed — choose another intersection.</li>' +
-    '<li>Nothing scores in this phase.</li>' +
+    '<h3>' + t('Phase 1 — placement') + '</h3><ul>' +
+    '<li>' + t('Each side has {n} soldiers, placed one at a time.', { n: n }) + '</li>' +
+    '<li>' + t('One soldier per intersection.') + '</li>' +
+    '<li>' + t('A placement that would complete a trio is not allowed — choose another intersection.') + '</li>' +
+    '<li>' + t('Nothing scores in this phase.') + '</li>' +
     '</ul>' +
-    '<h3>Phase 2 — movement</h3><ul>' +
-    '<li>Move one step along a line to an adjacent free intersection.</li>' +
-    '<li>Vertical and horizontal only. Never diagonal, never skipping.</li>' +
-    '<li>You may not immediately move back where you came from.</li>' +
+    '<h3>' + t('Phase 2 — movement') + '</h3><ul>' +
+    '<li>' + t('Move one step along a line to an adjacent free intersection.') + '</li>' +
+    '<li>' + t('Vertical and horizontal only. Never diagonal, never skipping.') + '</li>' +
+    '<li>' + t('You may not immediately move back where you came from.') + '</li>' +
     '</ul>' +
-    '<h3>Scoring and capture</h3><ul>' +
-    '<li>Three of your soldiers in a straight line is a trio. Diagonals never count.</li>' +
-    '<li>A trio lets you remove any one enemy soldier — including one standing inside a trio.</li>' +
+    '<h3>' + t('Scoring and capture') + '</h3><ul>' +
+    '<li>' + t('Three of your soldiers in a straight line is a trio. Diagonals never count.') + '</li>' +
+    '<li>' + t('A trio lets you remove any one enemy soldier — including one standing inside a trio.') + '</li>' +
     '</ul>' +
-    '<h3>Winning</h3><ul>' +
-    '<li>A round ends when a side is down to two soldiers — too few to ever form a trio again.</li>' +
-    '<li>It also ends if a side cannot move.</li>' +
+    '<h3>' + t('Winning') + '</h3><ul>' +
+    '<li>' + t('A round ends when a side is down to two soldiers — too few to ever form a trio again.') + '</li>' +
+    '<li>' + t('It also ends if a side cannot move.') + '</li>' +
     '<li>' + (settings.roundsToWin === 1
-      ? 'This is a quick match — one round decides it.'
-      : 'The match is best of three.') + '</li>' +
+      ? t('This is a quick match — one round decides it.')
+      : t('The match is best of three.')) + '</li>' +
     '</ul></div>';
   }
 
   function showRules() {
-    openModal('<h2>Rules of Kwanza Square</h2>' + rulesHtml(),
-      [{ label: 'Close', cls: 'btn-gold', onClick: closeModal }]);
+    openModal('<h2>' + t('Rules of Kwanza Square') + '</h2>' + rulesHtml(),
+      [{ label: t('Close'), cls: 'btn-gold', onClick: closeModal }]);
   }
 
   function confirmQuit() {
-    openModal('<h2>Leave the match?</h2><div class="modal-body"><p>The current match will be lost.</p></div>', [
-      { label: 'Stay', onClick: closeModal },
-      { label: 'Leave', cls: 'btn-danger', onClick: function () { closeModal(); showScreen('screen-home'); } }
+    openModal('<h2>' + t('Leave the match?') + '</h2><div class="modal-body"><p>' +
+      t('The current match will be lost.') + '</p></div>', [
+      { label: t('Stay'), onClick: closeModal },
+      { label: t('Leave'), cls: 'btn-danger', onClick: function () { closeModal(); showScreen('screen-home'); } }
     ]);
   }
 
@@ -753,17 +756,17 @@
         '<div class="grade-head">' +
           '<div>' +
             '<div class="eyebrow">' + label + '</div>' +
-            '<div class="grade-accuracy">' + s.accuracyText + '<span> accuracy</span></div>' +
+            '<div class="grade-accuracy">' + s.accuracyText + '<span> ' + t('accuracy') + '</span></div>' +
           '</div>' +
         '</div>' +
-        '<p class="grade-note">' + s.note + '</p>' +
+        '<p class="grade-note">' + t(s.note) + '</p>' +
         '<div class="grade-stats">' +
-          '<span><b>' + s.bestRate + '%</b>strongest move</span>' +
-          '<span><b>' + s.decisions + '</b>real decisions</span>' +
-          '<span><b>' + s.blunders + '</b>blunders</span>' +
-          '<span><b>' + s.trios + '</b>trios scored</span>' +
-          '<span><b>' + s.captures + '</b>prisoners taken</span>' +
-          '<span><b>' + s.lost + '</b>soldiers lost</span>' +
+          '<span><b>' + s.bestRate + '%</b>' + t('strongest move') + '</span>' +
+          '<span><b>' + s.decisions + '</b>' + t('real decisions') + '</span>' +
+          '<span><b>' + s.blunders + '</b>' + t('blunders') + '</span>' +
+          '<span><b>' + s.trios + '</b>' + t('trios scored') + '</span>' +
+          '<span><b>' + s.captures + '</b>' + t('prisoners taken') + '</span>' +
+          '<span><b>' + s.lost + '</b>' + t('soldiers lost') + '</span>' +
         '</div>' +
       '</div>';
   }
@@ -774,12 +777,12 @@
     var avg = Gr.averageAccuracy(rec);
     return '' +
       '<div class="grade-stats record-stats">' +
-        '<span><b>' + rec.played + '</b>matches</span>' +
-        '<span><b>' + rec.won + '</b>won</span>' +
-        '<span><b>' + rec.lost + '</b>lost</span>' +
-        '<span><b>' + (avg === null ? '—' : Math.round(avg) + '%') + '</b>average</span>' +
-        '<span><b>' + (rec.bestAccuracy === null ? '—' : Math.round(rec.bestAccuracy) + '%') + '</b>best ever</span>' +
-        '<span><b>' + rec.bestStreak + '</b>best streak</span>' +
+        '<span><b>' + rec.played + '</b>' + t('matches') + '</span>' +
+        '<span><b>' + rec.won + '</b>' + t('won') + '</span>' +
+        '<span><b>' + rec.lost + '</b>' + t('lost') + '</span>' +
+        '<span><b>' + (avg === null ? '—' : Math.round(avg) + '%') + '</b>' + t('average') + '</span>' +
+        '<span><b>' + (rec.bestAccuracy === null ? '—' : Math.round(rec.bestAccuracy) + '%') + '</b>' + t('best ever') + '</span>' +
+        '<span><b>' + rec.bestStreak + '</b>' + t('best streak') + '</span>' +
       '</div>';
   }
 
@@ -800,7 +803,7 @@
   function profileHtml(rec, opts) {
     opts = opts || {};
     var who = opts.name || null;
-    var eyebrow = who ? escapeHtml(who) + '’s play' : 'Your play';
+    var eyebrow = who ? t('{name}’s play', { name: escapeHtml(who) }) : t('Your play');
     var pronoun = who ? 'their' : 'your';
 
     var p = Gr.profile(rec);
@@ -813,16 +816,16 @@
       }
       return '<div class="profile-block">' +
         '<div class="eyebrow">' + eyebrow + '</div>' +
-        '<p class="grade-note">Still reading ' + pronoun + ' game — ' + p.matchesNeeded +
-        ' more ranked match' + (p.matchesNeeded === 1 ? '' : 'es') +
-        ' and this becomes a profile.</p></div>';
+        '<p class="grade-note">' + t('Still reading ' + pronoun + ' game — {n} more ranked match' +
+          (p.matchesNeeded === 1 ? '' : 'es') + ' and this becomes a profile.', { n: p.matchesNeeded }) +
+        '</p></div>';
     }
 
     var order = [
-      ['precision',   'Precision',   'chose the strongest move'],
-      ['composure',   'Composure',   'held up when it mattered'],
-      ['dominance',   'Dominance',   'exchanges that went ' + pronoun + ' way'],
-      ['consistency', 'Consistency', 'match to match']
+      ['precision',   t('Precision'),   t('chose the strongest move')],
+      ['composure',   t('Composure'),   t('held up when it mattered')],
+      ['dominance',   t('Dominance'),   t('exchanges that went ' + pronoun + ' way')],
+      ['consistency', t('Consistency'), t('match to match')]
     ];
 
     var bars = order.map(function (row) {
@@ -837,12 +840,12 @@
 
     return '<div class="profile-block">' +
       '<div class="eyebrow">' + eyebrow + '</div>' +
-      '<div class="profile-name">' + escapeHtml(p.archetype) + '</div>' +
-      '<p class="grade-note">' + escapeHtml(who ? p.noteThird : p.note) + '</p>' +
+      '<div class="profile-name">' + escapeHtml(t(p.archetype)) + '</div>' +
+      '<p class="grade-note">' + escapeHtml(t(who ? p.noteThird : p.note)) + '</p>' +
       '<ul class="trait-list">' + bars + '</ul>' +
-      '<p class="profile-basis">Read from ' + p.graded + ' graded match' +
-        (p.graded === 1 ? '' : 'es') + '. Nothing here is guessed — every number ' +
-        'is something the game already worked out to score ' + pronoun + ' play.</p>' +
+      '<p class="profile-basis">' + t('Read from {n} graded match' + (p.graded === 1 ? '' : 'es') +
+        '. Nothing here is guessed — every number is something the game already worked out to score ' +
+        pronoun + ' play.', { n: p.graded }) + '</p>' +
     '</div>';
   }
 
@@ -862,11 +865,11 @@
   /** Tap a name on a board to see how that player plays — read from the server, never localStorage. */
   function showOpponentProfile(handle, back) {
     if (!handle) return;
-    var actions = [{ label: 'Close', cls: 'btn-gold', onClick: closeModal }];
-    if (back) actions.unshift({ label: 'Back', onClick: back });
+    var actions = [{ label: t('Close'), cls: 'btn-gold', onClick: closeModal }];
+    if (back) actions.unshift({ label: t('Back'), onClick: back });
     openModal(
       '<h2>' + escapeHtml(handle) + '</h2><div class="modal-body" id="opponent-profile-body">' +
-        '<p class="hint">Loading their play style…</p></div>',
+        '<p class="hint">' + t('Loading their play style…') + '</p></div>',
       actions
     );
     C.playerProfile(handle).then(function (row) {
@@ -874,16 +877,16 @@
       if (!body) return;
       body.innerHTML = profileHtml(opponentRecord(row), {
         name: handle,
-        emptyText: 'No ranked matches on record yet.'
-      }) || '<p class="hint">No ranked matches on record yet.</p>';
+        emptyText: t('No ranked matches on record yet.')
+      }) || '<p class="hint">' + t('No ranked matches on record yet.') + '</p>';
     }, function (err) {
       var body = $('#opponent-profile-body');
       if (!body) return;
       console.warn('opponent profile unavailable:', err);
       body.innerHTML = '<p class="hint">' + (
         err.status === 404 || /schema cache|does not exist/i.test(err.message || '')
-          ? 'Play-style profiles are not open yet. They arrive shortly.'
-          : 'Could not load their play style just now. Please try again in a moment.'
+          ? t('Play-style profiles are not open yet. They arrive shortly.')
+          : t('Could not load their play style just now. Please try again in a moment.')
       ) + '</p>';
     });
   }
@@ -913,13 +916,13 @@
   function circleRow(r) {
     var played = Number(r.matches) || 0;
     var status;
-    if (r.is_me) status = 'You';
-    else if (r.counted) status = '★ Counts as your star';
-    else if (!Number(r.days_played)) status = 'Invited — not played yet';
+    if (r.is_me) status = t('You');
+    else if (r.counted) status = t('★ Counts as your star');
+    else if (!Number(r.days_played)) status = t('Invited — not played yet');
     // Three days played but no point means the rules held it back — most often
     // because they play on your own device, which never counts.
-    else if (Number(r.days_played) >= CIRCLE_DAYS) status = 'Not counted as a star';
-    else status = 'Joining — ' + r.days_played + ' of ' + CIRCLE_DAYS + ' days';
+    else if (Number(r.days_played) >= CIRCLE_DAYS) status = t('Not counted as a star');
+    else status = t('Joining — {n} of {total} days', { n: r.days_played, total: CIRCLE_DAYS });
 
     var ranked = r.rank !== null && r.rank !== undefined;
     return '<li class="lb-row circle-row' + (r.is_me ? ' me' : '') + '" data-handle="' +
@@ -937,20 +940,20 @@
   function circleHtml(rows, level) {
     var others = rows.filter(function (r) { return !r.is_me; });
     var unranked = rows.filter(function (r) { return r.rank === null || r.rank === undefined; });
-    var intro = '<p class="hint">You and everyone you invited, ranked on the ' +
-      levelName(level) + ' board.' + (others.length ? ' Tap a name to see how they play.' : '') + '</p>';
+    var intro = '<p class="hint">' + t('You and everyone you invited, ranked on the {level} board.', { level: levelName(level) }) +
+      (others.length ? t(' Tap a name to see how they play.') : '') + '</p>';
 
-    var list = '<div class="lb-head circle-head"><span>#</span><span>Player</span>' +
-      '<span>Rating</span><span>Games</span></div>' +
+    var list = '<div class="lb-head circle-head"><span>#</span><span>' + t('Player') + '</span>' +
+      '<span>' + t('Rating') + '</span><span>' + t('Games') + '</span></div>' +
       '<ol class="lb-rows circle-rows">' + rows.map(circleRow).join('') + '</ol>';
 
     var foot = '';
     if (!others.length) {
-      foot = '<p class="hint">Nobody has joined through your link yet. The moment ' +
-        'somebody does, they appear here, and you can see which of you plays better.</p>';
+      foot = '<p class="hint">' + t('Nobody has joined through your link yet. The moment ' +
+        'somebody does, they appear here, and you can see which of you plays better.') + '</p>';
     } else if (unranked.length) {
-      foot = '<p class="hint">A rating appears after three matches on this level, ' +
-        'the same rule as the main board.</p>';
+      foot = '<p class="hint">' + t('A rating appears after three matches on this level, ' +
+        'the same rule as the main board.') + '</p>';
     }
     return intro + list + foot;
   }
@@ -962,11 +965,11 @@
     var again = function () { showMyCircle(level); };
 
     openModal(
-      '<h2>' + CIRCLE_NAME + '</h2><div class="modal-body" id="circle-body">' +
-        '<p class="hint">Loading your circle…</p></div>',
+      '<h2>' + t(CIRCLE_NAME) + '</h2><div class="modal-body" id="circle-body">' +
+        '<p class="hint">' + t('Loading your circle…') + '</p></div>',
       [
-        { label: 'My invite link', onClick: function () { closeModal(); openStars(); } },
-        { label: 'Close', cls: 'btn-gold', onClick: closeModal }
+        { label: t('My invite link'), onClick: function () { closeModal(); openStars(); } },
+        { label: t('Close'), cls: 'btn-gold', onClick: closeModal }
       ]
     );
 
@@ -977,8 +980,8 @@
       // No row at all means the server did not recognise this device as the
       // one that claimed the name — say so rather than showing an empty board.
       if (!rows.some(function (r) { return r.is_me; })) {
-        body.innerHTML = '<p class="hint">' + CIRCLE_NAME + ' opens on the device you ' +
-          'first played under this name, and once you have a ranked match on record.</p>';
+        body.innerHTML = '<p class="hint">' + t('{team} opens on the device you ' +
+          'first played under this name, and once you have a ranked match on record.', { team: t(CIRCLE_NAME) }) + '</p>';
         return;
       }
       body.innerHTML = circleHtml(rows, level);
@@ -988,10 +991,10 @@
         var who = row.getAttribute('data-handle');
         if (isMine(who)) {
           openModal('<h2>' + escapeHtml(who) + '</h2><div class="modal-body">' +
-            (profileHtml() || '<p class="hint">Play a few ranked matches and your play style appears here.</p>') +
+            (profileHtml() || '<p class="hint">' + t('Play a few ranked matches and your play style appears here.') + '</p>') +
             '</div>', [
-              { label: 'Back', onClick: again },
-              { label: 'Close', cls: 'btn-gold', onClick: closeModal }
+              { label: t('Back'), onClick: again },
+              { label: t('Close'), cls: 'btn-gold', onClick: closeModal }
             ]);
         } else {
           showOpponentProfile(who, again);
@@ -1003,8 +1006,8 @@
       console.warn('my team unavailable:', err);
       body.innerHTML = '<p class="hint">' + (
         err.status === 404 || /schema cache|does not exist/i.test(err.message || '')
-          ? CIRCLE_NAME + ' is not open yet. It arrives shortly.'
-          : 'Could not load your circle just now. Please try again in a moment.'
+          ? t('{team} is not open yet. It arrives shortly.', { team: t(CIRCLE_NAME) })
+          : t('Could not load your circle just now. Please try again in a moment.')
       ) + '</p>';
     });
   }
@@ -1028,42 +1031,43 @@
   }
 
   function renderScoreboard(mood) {
+    lastMood = mood;
     var panel = $('#screen-scoreboard').querySelector('.panel');
     panel.classList.remove('won', 'lost');
     if (mood) panel.classList.add(mood);
     $('#final-line').textContent = state.matchWinner
-      ? playerName(state.matchWinner) + ' wins the match'
-      : 'Match complete';
+      ? t('{name} wins the match', { name: playerName(state.matchWinner) })
+      : t('Match complete');
     $('#final-score').textContent = state.scores.A + ' – ' + state.scores.B;
     var pills = $('#round-pills');
     pills.innerHTML = '';
     state.roundHistory.forEach(function (r) {
       var span = document.createElement('span');
       span.className = 'pill ' + (r.winner === 'A' ? 'win-a' : r.winner === 'B' ? 'win-b' : 'draw');
-      span.textContent = 'R' + r.round + ' · ' + (r.winner ? playerName(r.winner) : 'Draw');
-      span.title = r.reason;
+      span.textContent = t('R{n}', { n: r.round }) + ' · ' + (r.winner ? playerName(r.winner) : t('Draw'));
+      span.title = L.reason(r.reason);
       pills.appendChild(span);
     });
     var log = $('#final-reasons');
     log.innerHTML = state.roundHistory.map(function (r) {
-      return '<li>Round ' + r.round + ': ' + r.reason + '</li>';
+      return '<li>' + t('Round {n}', { n: r.round }) + ': ' + L.reason(r.reason) + '</li>';
     }).join('');
     R.emblem($('#final-emblem'));
 
     // How well you played, win or lose.
     var grades = '';
     if (state.mode === 'ai') {
-      grades = gradeCardHtml(state.aiSide === 'A' ? 'B' : 'A', 'How you played');
+      grades = gradeCardHtml(state.aiSide === 'A' ? 'B' : 'A', t('How you played'));
     } else {
-      grades = gradeCardHtml('A', playerName('A') + ' — how they played') +
-               gradeCardHtml('B', playerName('B') + ' — how they played');
+      grades = gradeCardHtml('A', t('{name} — how they played', { name: playerName('A') })) +
+               gradeCardHtml('B', t('{name} — how they played', { name: playerName('B') }));
     }
     $('#grade-panel').innerHTML = grades;
     $('#grade-panel').hidden = !grades;
 
     var rec = recordHtml();
     var prof = profileHtml();
-    $('#record-panel').innerHTML = rec ? '<h2>Your record</h2>' + rec + prof : '';
+    $('#record-panel').innerHTML = rec ? '<h2>' + t('Your record') + '</h2>' + rec + prof : '';
     $('#record-panel').hidden = !rec;
 
     // Only a ranked match against the AI can go on the board: two people on one
@@ -1073,10 +1077,10 @@
     panel.hidden = !rankable;
     if (rankable) {
       var btn = $('#btn-submit');
-      btn.textContent = 'Submit result';
+      btn.textContent = t('Submit result');
       btn.disabled = false;
       btn.onclick = submitMatch;
-      $('#submit-hint').textContent = 'Your whole game is sent and replayed on the server, which works out the result for itself. Nothing is taken on trust.';
+      $('#submit-hint').textContent = t('Your whole game is sent and replayed on the server, which works out the result for itself. Nothing is taken on trust.');
     }
   }
 
@@ -1147,12 +1151,10 @@
     var vm = step.vm();
     vm.board = vm.board || new Array(24).fill(null);
     R.update(tutorialView, vm);
-    $('#tutorial-title').textContent = step.title;
-    $('#tutorial-text').textContent = step.text
-      .replace(/\{n\}/g, settings.pawns)
-      .replace(/\{n2\}/g, settings.pawns * 2);
+    $('#tutorial-title').textContent = t(step.title);
+    $('#tutorial-text').textContent = t(step.text, { n: settings.pawns, n2: settings.pawns * 2 });
     $('#tutorial-prev').disabled = tutorialIndex === 0;
-    $('#tutorial-next').textContent = tutorialIndex === tutorialSteps.length - 1 ? 'Finish' : 'Next';
+    $('#tutorial-next').textContent = t(tutorialIndex === tutorialSteps.length - 1 ? 'Finish' : 'Next');
     var dots = $('#tutorial-dots');
     dots.innerHTML = '';
     tutorialSteps.forEach(function (_, i) {
@@ -1245,22 +1247,22 @@
       conn.addEventListener('terminate', function () { tvConnection = null; });
       conn.addEventListener('connect', pushToTv);
       setTimeout(pushToTv, 1200);
-      openModal('<h2>Connected to the television</h2><div class="modal-body">' +
-        '<p>The board is on the big screen. Keep playing on this phone — every move appears there.</p></div>',
-        [{ label: 'Good', cls: 'btn-gold', onClick: closeModal }]);
+      openModal('<h2>' + t('Connected to the television') + '</h2><div class="modal-body">' +
+        '<p>' + t('The board is on the big screen. Keep playing on this phone — every move appears there.') + '</p></div>',
+        [{ label: t('Good'), cls: 'btn-gold', onClick: closeModal }]);
     }).catch(function () {
       castHelp();
     });
   }
 
   function castHelp() {
-    openModal('<h2>Putting the game on your television</h2><div class="modal-body">' +
-      '<p>This phone can\'t hand the game to a TV by itself — only the phone\'s own screen-sharing can do that. It takes one step:</p>' +
-      '<h3>Android</h3><p>Swipe down and tap <strong>Smart View</strong> or <strong>Cast</strong>, then choose your television.</p>' +
-      '<h3>iPhone / iPad</h3><p>Swipe down and tap <strong>Screen Mirroring</strong>, then choose your Apple TV.</p>' +
-      '<h3>A smart TV with a web browser</h3><p>Open <strong>kwanzasquare.com</strong> on the television itself and play from the sofa.</p>' +
-      '<p>Once mirroring is on, the board fills the screen on its own.</p></div>',
-      [{ label: 'Close', cls: 'btn-gold', onClick: closeModal }]);
+    openModal('<h2>' + t('Putting the game on your television') + '</h2><div class="modal-body">' +
+      '<p>' + t('This phone can\'t hand the game to a TV by itself — only the phone\'s own screen-sharing can do that. It takes one step:') + '</p>' +
+      '<h3>Android</h3><p>' + t('Swipe down and tap <strong>Smart View</strong> or <strong>Cast</strong>, then choose your television.') + '</p>' +
+      '<h3>iPhone / iPad</h3><p>' + t('Swipe down and tap <strong>Screen Mirroring</strong>, then choose your Apple TV.') + '</p>' +
+      '<h3>' + t('A smart TV with a web browser') + '</h3><p>' + t('Open <strong>kwanzasquare.com</strong> on the television itself and play from the sofa.') + '</p>' +
+      '<p>' + t('Once mirroring is on, the board fills the screen on its own.') + '</p></div>',
+      [{ label: t('Close'), cls: 'btn-gold', onClick: closeModal }]);
   }
 
   // ------------------------------------------------------------- leaderboard
@@ -1277,7 +1279,7 @@
   }
 
   function levelName(level) {
-    return { easy: 'Beginner', normal: 'Skilled', hard: 'Master' }[level] || level;
+    return t({ easy: 'Beginner', normal: 'Skilled', hard: 'Master' }[level] || level);
   }
 
   function loadLeaderboard() {
@@ -1286,12 +1288,12 @@
     rows.innerHTML = '';
     you.hidden = true;
     state.hidden = false;
-    state.textContent = 'Loading…';
+    state.textContent = t('Loading…');
 
     var mine = C.handle();
     C.leaderboard(lb.level, lb.period, 100).then(function (list) {
       if (!list || !list.length) {
-        state.textContent = 'No one has qualified for this board yet. Three matches puts you on it.';
+        state.textContent = t('No one has qualified for this board yet. Three matches puts you on it.');
         return;
       }
       state.hidden = true;
@@ -1322,8 +1324,8 @@
       console.warn('leaderboard request failed:', err);
       state.hidden = false;
       state.textContent = err.status === 404 || /schema cache|does not exist/i.test(err.message)
-        ? 'The leaderboard is not open yet. It arrives shortly.'
-        : 'Could not load the leaderboard just now. Please try again in a moment.';
+        ? t('The leaderboard is not open yet. It arrives shortly.')
+        : t('Could not load the leaderboard just now. Please try again in a moment.');
     });
   }
 
@@ -1340,12 +1342,12 @@
   };
 
   function starLabel(level) {
-    return level ? STAR_NAMES[level] + ' Star' : 'No star yet';
+    return t(level ? STAR_NAMES[level] + ' Star' : 'No star yet');
   }
 
   /** "3 recruits" / "1 recruit" — a board about people should count them properly. */
   function recruits(n) {
-    return n + (Number(n) === 1 ? ' recruit' : ' recruits');
+    return t(Number(n) === 1 ? '{n} recruit' : '{n} recruits', { n: n });
   }
 
   function renderInvite() {
@@ -1355,19 +1357,19 @@
     // Without a claimed name there is no link to give, so say what to do about
     // it rather than showing an empty box.
     if (!mine) {
-      box.innerHTML = '<h2>Your invite link</h2>' +
-        '<p class="hint">Your link is built from your name, so claim one first. ' +
-        'It is the same name you appear under on the skill board.</p>' +
-        '<button class="btn btn-primary" id="btn-stars-claim">Choose your name</button>';
+      box.innerHTML = '<h2>' + t('Your invite link') + '</h2>' +
+        '<p class="hint">' + t('Your link is built from your name, so claim one first. ' +
+        'It is the same name you appear under on the skill board.') + '</p>' +
+        '<button class="btn btn-primary" id="btn-stars-claim">' + t('Choose your name') + '</button>';
       return;
     }
 
     var link = C.referralLink(mine);
-    box.innerHTML = '<h2>Your invite link</h2>' +
-      '<p class="hint">Anyone who opens this and then plays three matches on ' +
-      'three different days counts as one recruit.</p>' +
+    box.innerHTML = '<h2>' + t('Your invite link') + '</h2>' +
+      '<p class="hint">' + t('Anyone who opens this and then plays three matches on ' +
+      'three different days counts as one recruit.') + '</p>' +
       '<div class="stars-link"><code id="stars-link-text">' + escapeHtml(link) + '</code></div>' +
-      '<button class="btn btn-sm" id="btn-stars-copy">Copy link</button>';
+      '<button class="btn btn-sm" id="btn-stars-copy">' + t('Copy link') + '</button>';
   }
 
   function copyInvite() {
@@ -1376,8 +1378,8 @@
     if (!btn || !link) return;
 
     var said = function (word) {
-      btn.textContent = word;
-      setTimeout(function () { if (btn) btn.textContent = 'Copy link'; }, 1800);
+      btn.textContent = t(word);
+      setTimeout(function () { if (btn) btn.textContent = t('Copy link'); }, 1800);
     };
 
     // Clipboard access is refused in plenty of ordinary situations — an
@@ -1410,8 +1412,8 @@
 
     var count = Number(row.recruits) || 0;
     var next = row.next_level
-      ? '<p class="hint">' + row.to_next + ' more to ' + STAR_NAMES[row.next_level] + '.</p>'
-      : '<p class="hint">Every star earned. Nothing above Diamond.</p>';
+      ? '<p class="hint">' + t('{n} more to {level}.', { n: row.to_next, level: t(STAR_NAMES[row.next_level]) }) + '</p>'
+      : '<p class="hint">' + t('Every star earned. Nothing above Diamond.') + '</p>';
 
     box.innerHTML = '<h2>' + starLabel(row.level) + '</h2>' +
       '<p class="stars-count">' + recruits(count) + '</p>' + next;
@@ -1435,13 +1437,13 @@
         '<span class="kit-num">' + (Number(r) > 0 ? '#' + r : '—') + '</span></li>';
     };
 
-    box.innerHTML = '<h2>Invitational</h2>' +
-      '<p class="hint">Three conditions, and you can see which one you are short on.</p>' +
+    box.innerHTML = '<h2>' + t('Invitational') + '</h2>' +
+      '<p class="hint">' + t('Three conditions, and you can see which one you are short on.') + '</p>' +
       '<ul class="kit-list">' +
-        line('Days played this month', row.days_played, row.days_required, row.active) +
-        line('Matches played', row.matches_played, row.matches_required, Number(row.matches_played) >= Number(row.matches_required)) +
-        rank('Skill rank (top 50)', row.skill_rank, row.skill_ok) +
-        rank('KwanzaStars rank (top 50)', row.social_rank, row.social_ok) +
+        line(t('Days played this month'), row.days_played, row.days_required, row.active) +
+        line(t('Matches played'), row.matches_played, row.matches_required, Number(row.matches_played) >= Number(row.matches_required)) +
+        rank(t('Skill rank (top 50)'), row.skill_rank, row.skill_ok) +
+        rank(t('KwanzaStars rank (top 50)'), row.social_rank, row.social_ok) +
       '</ul>';
   }
 
@@ -1452,13 +1454,13 @@
     rows.innerHTML = '';
     you.hidden = true;
     state.hidden = false;
-    state.textContent = 'Loading…';
+    state.textContent = t('Loading…');
 
     var mine = C.handle();
 
     C.stars('all', 100).then(function (list) {
       if (!list || !list.length) {
-        state.textContent = 'Nobody has earned a recruit yet. The first link shared could put a name here.';
+        state.textContent = t('Nobody has earned a recruit yet. The first link shared could put a name here.');
       } else {
         state.hidden = true;
         rows.innerHTML = list.map(function (r) {
@@ -1488,8 +1490,8 @@
       console.warn('stars board unavailable:', err);
       state.hidden = false;
       state.textContent = err.status === 404 || /schema cache|does not exist/i.test(err.message || '')
-        ? 'KwanzaStars is not open yet. It arrives shortly.'
-        : 'Could not load KwanzaStars just now. Please try again in a moment.';
+        ? t('KwanzaStars is not open yet. It arrives shortly.')
+        : t('Could not load KwanzaStars just now. Please try again in a moment.');
     });
 
     if (mine) {
@@ -1555,14 +1557,14 @@
     var mine = C.handle();
 
     if (!mine) {
-      el.innerHTML = '<button class="btn btn-sm btn-gold" id="btn-claim-name">Choose your name</button>' +
-        '<span class="cta-note">and play ranked</span>';
+      el.innerHTML = '<button class="btn btn-sm btn-gold" id="btn-claim-name">' + t('Choose your name') + '</button>' +
+        '<span class="cta-note">' + t('and play ranked') + '</span>';
       return;
     }
-    el.innerHTML = '<span class="cta-note">Playing as <b>' + escapeHtml(mine) + '</b>. ' +
+    el.innerHTML = '<span class="cta-note">' + t('Playing as <b>{name}</b>. ', { name: escapeHtml(mine) }) +
       (settings.arena === 'global'
-        ? 'Beat the Kwanza AI and submit the match.'
-        : 'Ranked play is off — switch to Global when you press Play.') +
+        ? t('Beat the Kwanza AI and submit the match.')
+        : t('Ranked play is off — switch to Global when you press Play.')) +
       '</span>';
   }
 
@@ -1621,7 +1623,7 @@
 
     syncHomeTabs();
     renderHomeCta();
-    $('#home-board-title').textContent = 'Top players — ' + levelName(homeLevel());
+    $('#home-board-title').textContent = t('Top players — {level}', { level: levelName(homeLevel()) });
 
     var mine = C.handle();
     C.leaderboard(homeLevel(), homePeriod, HOME_ROWS).then(function (list) {
@@ -1630,9 +1632,9 @@
       you.hidden = true;
 
       if (!list || !list.length) {
-        showExample('Example — nobody has qualified' +
+        showExample(t('Example — nobody has qualified' +
           (homePeriod === 'all' ? '' : ' in this stretch') +
-          ' yet. Three ranked matches puts a real name here.');
+          ' yet. Three ranked matches puts a real name here.'));
         return;
       }
       $('#home-board-note').hidden = true;
@@ -1655,7 +1657,7 @@
       // plainly that these are not real standings.
       if (seq !== homeRequest) return;
       console.warn('home leaderboard unavailable:', err);
-      showExample('Example — the live standings could not be reached just now.');
+      showExample(t('Example — the live standings could not be reached just now.'));
     });
   }
 
@@ -1700,22 +1702,22 @@
 
   function handleHint() {
     return handleAllowsAccents
-      ? '3 to 16 letters, numbers or underscores. Accents are welcome — Kouamé, Stéphane.'
-      : '3 to 16 letters, numbers or underscores.';
+      ? t('3 to 16 letters, numbers or underscores. Accents are welcome — Kouamé, Stéphane.')
+      : t('3 to 16 letters, numbers or underscores.');
   }
 
   /** Ask for a name the first time someone submits. */
   function askForHandle() {
     return new Promise(function (resolve) {
       openModal(
-        '<h2>Choose your name</h2><div class="modal-body">' +
-        '<p>This is the name that appears on the leaderboard. ' + handleHint() + '</p>' +
+        '<h2>' + t('Choose your name') + '</h2><div class="modal-body">' +
+        '<p>' + t('This is the name that appears on the leaderboard. ') + handleHint() + '</p>' +
         '<input id="handle-input" class="text-input" maxlength="16" autocomplete="off" ' +
         'autocapitalize="off" spellcheck="false" placeholder="e.g. Abidjan_Ken">' +
-        '<p class="hint" id="handle-note">No email, no password — the name is all we keep.</p></div>',
+        '<p class="hint" id="handle-note">' + t('No email, no password — the name is all we keep.') + '</p></div>',
         [
-          { label: 'Cancel', onClick: function () { closeModal(); resolve(null); } },
-          { label: 'Claim it', cls: 'btn-gold', onClick: function () {
+          { label: t('Cancel'), onClick: function () { closeModal(); resolve(null); } },
+          { label: t('Claim it'), cls: 'btn-gold', onClick: function () {
             var input = $('#handle-input');
             var note = $('#handle-note');
             // NFC so that an accent typed as a combining character matches the
@@ -1726,9 +1728,9 @@
               note.textContent = handleHint();
               return;
             }
-            note.textContent = 'Checking…';
+            note.textContent = t('Checking…');
             C.isHandleFree(name).then(function (free) {
-              if (!free) { note.textContent = 'That name is taken. Try another.'; return; }
+              if (!free) { note.textContent = t('That name is taken. Try another.'); return; }
               C.setHandle(name);
               closeModal();
               resolve(name);
@@ -1748,16 +1750,16 @@
     Promise.resolve(C.handle() || askForHandle()).then(function (name) {
       if (!name) return;
       btn.disabled = true;
-      hint.textContent = 'Sending the whole game for checking…';
+      hint.textContent = t('Sending the whole game for checking…');
       return C.submit(state, me, name).then(function (res) {
         if (res.duplicate) {
-          hint.textContent = 'This match was already on the leaderboard.';
+          hint.textContent = t('This match was already on the leaderboard.');
         } else {
-          hint.textContent = 'Verified and recorded — ' + res.result + ', ' +
-            res.accuracy + '% accuracy, ' + res.points + ' points.' +
-            (res.standing ? ' You are ranked ' + res.standing.rank + '.' : '');
+          hint.textContent = t('Verified and recorded — {result}, {acc}% accuracy, {points} points.',
+              { result: t(res.result), acc: res.accuracy, points: res.points }) +
+            (res.standing ? t(' You are ranked {rank}.', { rank: res.standing.rank }) : '');
         }
-        btn.textContent = 'View leaderboard';
+        btn.textContent = t('View leaderboard');
         btn.disabled = false;
         btn.onclick = function () { showScreen('screen-leaderboard'); loadLeaderboard(); };
       });
@@ -1766,7 +1768,7 @@
       // 4xx messages are written for players; anything else is ours to hide.
       hint.textContent = (err.status >= 400 && err.status < 500 && err.message)
         ? err.message
-        : 'Could not reach the leaderboard just now. Your game is safe — try again shortly.';
+        : t('Could not reach the leaderboard just now. Your game is safe — try again shortly.');
       btn.disabled = false;
     });
   }
@@ -1819,7 +1821,7 @@
     $all('[data-difficulty]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.dataset.difficulty === settings.difficulty));
     });
-    $('#difficulty-hint').textContent = DIFFICULTY_HINT[settings.difficulty] || '';
+    $('#difficulty-hint').textContent = t(DIFFICULTY_HINT[settings.difficulty] || '');
 
     $all('[data-opponent]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.dataset.opponent === settings.opponent));
@@ -1831,29 +1833,48 @@
     $all('[data-pawns]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(Number(btn.dataset.pawns) === settings.pawns));
     });
-    $('#pawns-hint').textContent = PAWNS_HINT[settings.pawns] || '';
+    $('#pawns-hint').textContent = t(PAWNS_HINT[settings.pawns] || '');
 
     $all('[data-arena]').forEach(function (b) {
       b.setAttribute('aria-checked', String(b.dataset.arena === settings.arena));
     });
     $('#arena-hint').textContent = settings.arena === 'global'
-      ? (C.handle() ? 'Playing as ' + C.handle() + '. Finished matches against the AI can be submitted.'
-                    : 'Pick your name on the home screen, or when you submit your first result.')
-      : 'Nothing is sent anywhere. You can switch to Global at any time.';
+      ? (C.handle() ? t('Playing as {name}. Finished matches against the AI can be submitted.', { name: C.handle() })
+                    : t('Pick your name on the home screen, or when you submit your first result.'))
+      : t('Nothing is sent anywhere. You can switch to Global at any time.');
 
     $all('[data-rounds]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(Number(btn.dataset.rounds) === settings.roundsToWin));
     });
     $('#rounds-hint').textContent = settings.roundsToWin === 1
-      ? 'One round decides the match — about 3 to 5 minutes. Best for a first game, or a short break.'
-      : 'First to win two rounds, about 8 to 12 minutes. The full game.';
+      ? t('One round decides the match — about 3 to 5 minutes. Best for a first game, or a short break.')
+      : t('First to win two rounds, about 8 to 12 minutes. The full game.');
     $all('[data-toggle]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(!!settings[btn.dataset.toggle]));
     });
   }
 
+  // A language switch rewrites whatever the game itself wrote on the screen in
+  // front of the player; the page's fixed words are swapped by KZ.I18n.
+  var lastMood;
+  function relocalise() {
+    var active = document.querySelector('.screen.active');
+    var id = active && active.id;
+    if (id === 'screen-home') { renderResume(); loadHomeBoard(); }
+    else if (id === 'screen-mode') syncModeUI();
+    else if (id === 'screen-tutorial') renderTutorial();
+    else if (id === 'screen-game') render();
+    else if (id === 'screen-scoreboard') renderScoreboard(lastMood);
+    else if (id === 'screen-leaderboard') loadLeaderboard();
+    else if (id === 'screen-stars') loadStars();
+  }
+
   function init() {
     loadSettings();
+    L.init($('#app'));
+    $('#app').appendChild(L.makeSwitch('lang-fixed'));
+    $('#screen-game .action-row').appendChild(L.makeSwitch('lang-inline'));
+    L.onChange(relocalise);
 
     // On the television this page is a display, not a game. Nothing else runs.
     if (isTvReceiver()) { initTvReceiver(); return; }
@@ -1884,10 +1905,10 @@
         if (m) resumeMatch(m);
         else renderResume();
       } else if (ev.target.closest('#btn-forfeit')) {
-        openModal('<h2>Give up the match?</h2><div class="modal-body"><p>The score is lost ' +
-          'and nothing goes to the leaderboard.</p></div>', [
-          { label: 'Keep it', onClick: closeModal },
-          { label: 'Give it up', cls: 'btn-danger', onClick: function () {
+        openModal('<h2>' + t('Give up the match?') + '</h2><div class="modal-body"><p>' +
+          t('The score is lost and nothing goes to the leaderboard.') + '</p></div>', [
+          { label: t('Keep it'), onClick: closeModal },
+          { label: t('Give it up'), cls: 'btn-danger', onClick: function () {
               closeModal(); clearHalftime(); renderResume();
             } }
         ]);
@@ -1977,11 +1998,11 @@
       var paused = loadHalftime();
       if (!paused) { startMatch(); return; }
       var w = halftimeWords(paused.scores, paused.round, paused.roundsToWin);
-      openModal('<h2>A match is waiting</h2><div class="modal-body"><p>' + w.title +
-        ' at ' + paused.scores.A + '–' + paused.scores.B +
-        '. Starting a new match ends it, and nothing is submitted.</p></div>', [
-        { label: 'Keep it', onClick: function () { closeModal(); showScreen('screen-home'); } },
-        { label: 'Start a new match', cls: 'btn-danger', onClick: function () { closeModal(); startMatch(); } }
+      openModal('<h2>' + t('A match is waiting') + '</h2><div class="modal-body"><p>' +
+        t('{title} at {a}–{b}. Starting a new match ends it, and nothing is submitted.',
+          { title: w.title, a: paused.scores.A, b: paused.scores.B }) + '</p></div>', [
+        { label: t('Keep it'), onClick: function () { closeModal(); showScreen('screen-home'); } },
+        { label: t('Start a new match'), cls: 'btn-danger', onClick: function () { closeModal(); startMatch(); } }
       ]);
     });
     $('#btn-mode-back').addEventListener('click', function () { showScreen('screen-home'); });

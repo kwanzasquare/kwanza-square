@@ -1180,3 +1180,41 @@ h1, h2, h3 { font-family: var(--ui-font); font-weight: 800; margin: 0; letter-sp
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------- EN / FR switch */
+/* Martin's first launch is in Côte d'Ivoire, so the language is one tap away
+   on every screen. The corner switch steps aside during a match, where the
+   action bar carries its own. */
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(10,10,10,.72);
+}
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(247,243,233,.72);
+  font: 700 12px/1 var(--ui-font);
+  letter-spacing: .06em;
+  min-width: 40px;
+  min-height: 32px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: var(--gold); color: var(--charcoal); }
+.lang-btn:focus-visible { outline: 2px solid var(--gold-lift); outline-offset: -2px; }
+.lang-fixed {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: calc(env(safe-area-inset-right, 0px) + 10px);
+  z-index: 30;            /* under the modal backdrop */
+}
+#app:has(#screen-game.active) > .lang-fixed,
+#app:has(#screen-tv.active) > .lang-fixed { display: none; }
+.lang-inline { flex: 0 0 auto; align-self: center; }
+/* Room above the first panel so the corner switch never sits on it. */
+.scroll-body { padding-top: calc(env(safe-area-inset-top, 0px) + 54px); }
+.lang-inline .lang-btn { min-width: 34px; padding: 0 8px; min-height: 36px; }
