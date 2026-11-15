@@ -412,6 +412,33 @@
   var DICTS = { fr: FR };
   var KEY = 'kwanza-lang';
 
+  /*
+   * Where the visitor is, without asking and without a paid lookup. GitHub
+   * Pages passes no country to the page, but every device reports its own
+   * time zone, and these zones belong to French-speaking countries. A zone
+   * shared with English speakers (Toronto, Zurich, Kigali) is left out, so the
+   * browser's own language decides there.
+   */
+  var FRENCH_ZONES = [
+    'Europe/Paris', 'Europe/Brussels', 'Europe/Monaco', 'Europe/Luxembourg',
+    'Africa/Abidjan', 'Africa/Dakar', 'Africa/Bamako', 'Africa/Ouagadougou',
+    'Africa/Niamey', 'Africa/Conakry', 'Africa/Lome', 'Africa/Porto-Novo',
+    'Africa/Douala', 'Africa/Libreville', 'Africa/Brazzaville', 'Africa/Kinshasa',
+    'Africa/Lubumbashi', 'Africa/Bangui', 'Africa/Ndjamena', 'Africa/Bujumbura',
+    'Africa/Djibouti', 'Africa/Algiers', 'Africa/Tunis', 'Africa/Casablanca',
+    'Indian/Antananarivo', 'Indian/Comoro', 'Indian/Reunion', 'Indian/Mayotte',
+    'America/Montreal', 'America/Port-au-Prince', 'America/Martinique',
+    'America/Guadeloupe', 'America/Cayenne', 'America/Miquelon',
+    'Pacific/Noumea', 'Pacific/Tahiti', 'Pacific/Wallis'
+  ];
+
+  function zoneIsFrench() {
+    try {
+      return FRENCH_ZONES.indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone) !== -1;
+    } catch (e) { return false; }
+  }
+
+  /** ?lang= first, then the player's own choice, then the country, then the browser. */
   function pick() {
     try {
       var q = /[?&]lang=(en|fr)\b/i.exec(location.search);
@@ -419,6 +446,7 @@
       var saved = localStorage.getItem(KEY);
       if (saved === 'en' || saved === 'fr') return saved;
     } catch (e) { /* private mode */ }
+    if (zoneIsFrench()) return 'fr';
     var nav = (navigator.language || '').toLowerCase();
     return nav.indexOf('fr') === 0 ? 'fr' : 'en';
   }
