@@ -1,0 +1,1024 @@
+[
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "BORDEAUX ECOLE DE MANAGEMENT -(BEM Abidjan)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "CENTRE UNIVERSITAIRE PROFESSIONNALISE -(CUP)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "CERAP/UNIVERSITE JESUITE -(CERAP/UJ)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ECOLE SUPERIEURE D'INTERPRETARIAT ET DE TRADUCTION -(ESIT)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ECOLE SUPERIEURE GADJI_UNIVERSITÉ -(ESUG_UNIVERSITÉ)",
+"city": "ABIDJAN",
+"commune": "PLATEAU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ECOLE SUPERIEURE LE PETIT CHAMPION_UNIVERSITE -(ESPC_UNIVERSITE)",
+"city": "ABIDJAN",
+"commune": "ABOBO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ECOLE SUPERIEURE PLURIDISCIPLINAIRE D'ABIDJAN COCODY -(ESPA COCODY)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ECOLE SUPERIEURE PLURIDISCIPLINAIRE D'ABIDJAN/YAMOUSSOUKRO -(ESPA YAMOUSSOUKRO)",
+"city": "YAMOUSSOUKRO",
+"commune": "YAMOUSSOUKRO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ECOLE TECHNIQUE INFORMATIQUE ET COMMERCIALE-UNIVERSITY -(ETIC-UNIVERSITY)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "EMMAUS INTERNATIONAL UNIVERSITY -(EIU)",
+"city": "ABIDJAN",
+"commune": "MARCORY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ETIC UNIVERSTY BONDOUKOU",
+"city": "BONDOUKOU",
+"commune": "BONDOUKOU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ETIC UNIVERSTY KORHOGO",
+"city": "KORHOGO",
+"commune": "KORHOGO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "ETIC UNIVERSTY ODIENNE",
+"city": "ODIENNE",
+"commune": "ODIENNE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "FACULTES UNIVERSITAIRES PRIVEES D'ABIDJAN -(FUPA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "GLOBAL NUMERIK UNIVERSITY -(GNU)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "HAUTES ETUDES COMMERCIALES D'ABIDJAN -(HEC-ABIDJAN)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "IIPEA UNIVERSITE COCODY",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSITUT SUPERIEUR D'INGENIERIE ET DE SANTE YAMOUSSOUKRO -(ISIS YAMOUSSOUKRO)",
+"city": "YAMOUSSOUKRO",
+"commune": "YAMOUSSOUKRO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITIES-LE CAMPUS COCODY_UNIVERSITEUT D'ENSEIGNEMENT SUPERIEUR LE CAMPUS COCODY -(IES-LE CAMPUS COCODY)",
+"city": "ABIDJAN",
+"commune": "",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT CATHOLIQUE MISSIONNAIRE D'ABIDJAN -(ICMA)",
+"city": "ABIDJAN",
+"commune": "ABOBO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT D'ENSEIGNEMENT SUPERIEUR LE CAMPUS COCODY_UNIVERSITE -(IES-LE CAMPUS COCODY_UNIVERSITE)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT D'ENSEIGNEMENT SUPERIEUR LE CAMPUS MAN_UNIVERSITE -(IES-LE CAMPUS MAN_UNIVERSITE)",
+"city": "MAN",
+"commune": "MAN",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT D'ENSEIGNEMENT SUPERIEUR LE CAMPUS YOPOUGON_UNIVERSITE -(IES-LE CAMPUS YOPOUGON_UNIVERSITE)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT DE MANAGEMENT ET DES TECHNOLOGIES -(IMAT)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT EUROPEEN DES AFFAIRES -(IEA-ABIDJAN)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT IES-LE CAMPUS COCODY_UNIVERSITESUPERIEUR LE CAMPUS COCODY -(IES-LE CAMPUS COCODY)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT IVOIRIEN DE TECHNOLOGIE -(IIT)",
+"city": "BASSAM",
+"commune": "BASSAM",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT SUPERIEUR D'INGENIERIE ET DE SANTE COCODY -(ISIS COCODY)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT SUPERIEUR UNIVERSITAIRE POLYTECHNIQUE ACKA EWADJO CECILE -(ISUPEC)",
+"city": "GRAND LAHOU",
+"commune": "GRAND LAHOU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE D'ABIDJAN -(IUA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE D'ABIDJAN-BLUETOOTH -(IUA-BLUETOOTH)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE D'ABIDJAN-BONOUMIN -(IUA-BONOUMIN)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE D'ABIDJAN-ZINSOU -(IUA-ZINSOU)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE DES SCIENCES ECONOMIQUES JURIDIQUES ET DU DEVELOPPEMENT DURABLE (IUSEJDD)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE DES SCIENCES ECONOMIQUES, JURIDIQUES ET DU DEVELOPPEMENT DURABLE -(IUSEJ2D)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE DU SUD -(IUS)",
+"city": "JACQUEVILLE",
+"commune": "JACQUEVILLE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE FRED ET POPPEE",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE POLYTECHNIQUE D'ABIDJAN YOPOUGON_UNIVERSITE -(IUPA YOPOUGON_UNIVERSITE)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUT UNIVERSITAIRE PROFESSIONNALISE (IUP)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INSTITUTION UNIVERSITAIRE TECHNOLOGIQUE EUDISTE D'AFRIQUE (IUTEA)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INTERBATIONAL UNIVERSITY OF BOUAKE (IUB)",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "INTERNATIUONAL AMERICAN UNIVERSITY (IAMU - ABJ SAS)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Institut International Polytechnique des Elites d'Abidjan COCODY -(IIPEA COCODY)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Institut Universitaire Saint Jean-Paul II (IUSJP2)",
+"city": "YAMOUSSOUKRO",
+"commune": "YAMOUSSOUKRO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "POLE D'EXCELLENCE ET DE SPECIALISATIONS (PES)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "POLYTECH ABIDJAN",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "RUSTA UNIVERSITE -(RUSTA UNIVERSITE)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "RUSTA UNIVERSITE ANNEXE DE BOUAKE",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "SEEKA UNIVERSITY -(Seeka U)",
+"city": "YAMOUSSOUKRO",
+"commune": "YAMOUSSOUKRO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "SWISS UMEF UNIVERSITY OF COTE D'IVOIRE -(UMEF)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "TALENT SCHOOL OF BUSINESS (TSB)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "TG MASTER-UNIVERSITY -(TGM-U)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE ADAMA SANOGO -(UAS)",
+"city": "ABIDJAN",
+"commune": "ABOBO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE BILINGUE LA CORNICHE -(UBC)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE CATHOLIQUE D'AFRIQUE DE L'OUEST-UNITE UNIVERSITAIRE D'ABIDAJN -(UCAO-UUA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE CEFAT INTERNATIONAL ABENGOUROU (UCI)",
+"city": "ABENGOUROU",
+"commune": "ABENGOUROU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE CEFAT INTERNATIONAL COCODY (UCI)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE CENTRALE CHAARE TSEDEK -(UCC)",
+"city": "DALOA",
+"commune": "DALOA",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE CHARLES-LOUIS DE MONTESQUIEU COCODY_UNIVERSITE -(UCLM COCODY_UNIVERSITE)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE COMREFAS COCODY",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DE ENTREPRENEURIAT (UE-AZAGUIE)",
+"city": "AZAGUIE",
+"commune": "AZAGUIE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DE L'ALLIANCE CHRETIENNE D'ABIDJAN (UACA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DE L'ATLANTIQUE -(UA COCODY)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DE L'ATLANTIQUE BOUAKÉ -(UA BOUAKÉ)",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DE TECHNOLOGIE D'ABIDJAN -(UTA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES INNOVATIONS CULTURELLES ET DES METIERS DU VIRTUEL -(UIC-MEV)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES JEUNES FILLES -(UJF)",
+"city": "BASSAM",
+"commune": "BASSAM",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES LAGUNES",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES SCIENCES APPLIQUEES ET DE GESTION -(USAG)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES SCIENCES ET TECHNOLOGIE DE COTE D'IVOIRE COCODY -(USTCI COCODY)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES SCIENCES ET TECHNOLOGIE DE COTE D'IVOIRE YOPOUGON -(USTCI YOPOUGON)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES SCIENCES ET TECHNOLOGIES D'ABIDJAN (USTA)",
+"city": "ABIDJAN",
+"commune": "MARCORY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DES SCIENCES JURIDIQUES, ECONOMIQUES ET DE GESTION (UJSEG)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE DU MAGHREB DE CÔTE D'IVOIRE (UPMACI)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE EPHRATA -(UE)",
+"city": "ABIDJAN",
+"commune": "RIVIERA",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE EPHRATA ANNEXE DALOA",
+"city": "DALOA",
+"commune": "DALOA",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE EVANGELIQUE INTERNATIONALE DE MAN -(UEIM)",
+"city": "MAN",
+"commune": "MAN",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE FRANÇAISE D'ABIDJAN -(UFRA)",
+"city": "ABIDJAN",
+"commune": "PLATEAU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE HENRY DUNANT -(UHD)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE HUBERT VANGAH -(UVHK)",
+"city": "BONOUA",
+"commune": "BONOUA",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE CONCORDET -(UIC)",
+"city": "ABIDJAN",
+"commune": "ABOBO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE ABIDJAN -(UIA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE ALBERT ET BERNADETTE GAHIE GAGNOA (UIA-GB)",
+"city": "GAGNOA",
+"commune": "GAGNOA",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE BILINGUE AFRICAINE -(UIBA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE CLAIRE FONTAINE -(UICF)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE DE BOUAKE (UIB)",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE DE COCODY -(UIC)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE DE COTE D'IVOIRE -(UICI)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE DE YAMOUSSOUKRO -(UIYA)",
+"city": "YAMOUSSOUKRO",
+"commune": "YAMOUSSOUKRO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE DES SCIENCES ET TECHNOLOGIE -(UIST)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE DES SCIENCES ET TECHNOLOGIE BOUAKE -(UIST - B)",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE DES SCIENCES TECHNIQUES APPLIQUEES ET DU MANAGEMENT (UISTAM)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE EVANGELIQUE DE COTE D’IVOIRE (UIECI )",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE FRANCOIS (UIF)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE NAYEBA (UNID)",
+"city": "ABIDJAN",
+"commune": "DABOU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE POLYTECHNIQUE HETEC (UIPH)",
+"city": "ABIDJAN",
+"commune": "ABOBO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE INTERNATIONALE PRIVEE D'ABIDJAN -(UIPA)",
+"city": "ABIDJAN",
+"commune": "RIVIERA",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE METROPOLITAINE D'ABIDJAN -(UMA-GC)",
+"city": "ABIDJAN",
+"commune": "PLATEAU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE MUSULMANE AFRICAINE -(UMA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NANAN YAMOUSSO (U NANAN YAMOUSSO)",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NBA -(U-NBA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD ANGRE -(UNS ANGRE)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD ATTOBAN -(UNS ATTOBAN)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD BOUAKE -(UNS BOUAKE)",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD COCODY -(UNS BONOUMIN)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD DIMBOKRO -(UNS DIMBOKRO)",
+"city": "DIMBOKRO",
+"commune": "DIMBOKRO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD MARCORY -(UNS MARCORY)",
+"city": "ABIDJAN",
+"commune": "MARCORY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD PORT-BOUËT -(UNS PORT-BOUËT)",
+"city": "ABIDJAN",
+"commune": "PORT BOUET",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD RUE DES JARDINS -(UNS RUE DES JARDINS)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NORD SUD YOPOUGON -(UNS YOPOUGON)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOTRE DAME D'ABIDJAN -(UNDA ABOBO)",
+"city": "ABIDJAN",
+"commune": "ABOBO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOTRE DAME D'ABIDJAN -(UNDA ADJAME)",
+"city": "ABIDJAN",
+"commune": "ADJAME",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOTRE DAME D'ABIDJAN -(UNDA ANGRE)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOTRE DAME D'ABIDJAN -(UNDA KOUMASSI)",
+"city": "ABIDJAN",
+"commune": "KOUMASSI",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOTRE DAME D'ABIDJAN -(UNDA PORT BOUET)",
+"city": "ABIDJAN",
+"commune": "PORT BOUET",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOTRE DAME D'ABIDJAN -(UNDA YOPOUGON)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOTRE DAME D'ABIDJAN -(UNDA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE NOUVELLE DE CÔTE D'IVOIRE",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE OUEST AFRICAINE -(UOA)",
+"city": "ABIDJAN",
+"commune": "RIVIERA",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE POLYTECHNIQUE AGITEL FORMATION (UPAF)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE POLYTECHNIQUE DE BINGERVILLE -(UPB)",
+"city": "ABIDJAN",
+"commune": "BINGERVILLE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE POLYTECHNIQUE KIBIO -(UPK)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE PRIVE N'TAYE (UPN)",
+"city": "ABIDJAN",
+"commune": "TREICHVILLE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE PRIVEE AGRICOLE DE COTE D'IVOIRE (UPRACI)",
+"city": "ADZOPE",
+"commune": "ADZOPE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE PRIVEE INTERNATIONALE AKANDJI (UPIA)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE PRIVEE SOUMARE -(UNIVERSITE SOUMARE)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE PROTESTANTE EVANGELIQUE DE COTE D'IVOIRE -(UPE-CI)",
+"city": "YAMOUSSOUKRO",
+"commune": "YAMOUSSOUKRO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE SAINT PAUL (USP)",
+"city": "ABIDJAN",
+"commune": "ABOBO",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE SANKOFA DE COTE D'IVOIRE (USCI) - BONDOUKOU",
+"city": "BONDOUKOU",
+"commune": "BONDOUKOU",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE SEPI YOPOUGON -(US YOPOUGON)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE TAHARQA SARE -(UTS)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE TERTIAIRE ET TECHNOLOGIE LOKO -(UTT-LOKO)",
+"city": "ABIDJAN",
+"commune": "MARCORY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE VAME DE BOUAKE (UVB)",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITE VIRTUELLE PANAFRICAINE DE TECHNOLOGIE -(UVPT)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITY OF ABIDJAN -(UNI ABIDJAN)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNIVERSITÉ INTERNATIONALE DES SCIENCES AGRICOLES ET DE TECHNOLOGIE - USAT",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "UNVERSITE CANADIENNE DES ARTS DES SCIENCES ET DU MANAGEMENT -(UCASM)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Université Al Fourqane de Cote d'Ivoire -(UFCI)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Université Internationale ICK - U2ICK",
+"city": "BOUAKE",
+"commune": "BOUAKE",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Université Internationale des Sciences Appliquées et de Technologies - UNISAT (UNIV)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Université Méthodiste de Côte d'Ivoire - UMECI",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Université Populaire de Cote d'Ivoire (UPCI)",
+"city": "ABIDJAN",
+"commune": "YOPOUGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Université Tahaqa Sarê - UNISS (Université Internationale des Sciences Sociale Hampâté Bâh )",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "Université de technologie de Songon (UTS)",
+"city": "ABIDJAN",
+"commune": "SONGON",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "VALORIS INTERNATIONAL UNIVERSITY -(VIU)",
+"city": "ABIDJAN",
+"commune": "COCODY",
+"capacity": "0"
+},
+{
+"cat": "CATEGORIE UNIVERSITES PRIVEES",
+"name": "WEST AFRICA UNIVERSITY (WAU)",
+"city": "SAN PEDRO",
+"commune": "SAN PEDRO",
+"capacity": "0"
+}
+]

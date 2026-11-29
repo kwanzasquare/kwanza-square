@@ -70,14 +70,19 @@ begin
   select * into r from my_school('ama');
   assert r.school_id = s1 and r.changeable_at > now(), 'my_school should report UFHB and a future change date';
 
-  -- the percentage ranking waits for student counts
-  select count(*) into n from schools_stars('all');
-  assert n = 0, 'no school has a student count yet, so nothing ranks; got ' || n;
-
-  update schools set students = 1000 where id = s1;
-  select * into r from schools_stars('all');
-  assert r.school_id = s1 and r.signups = 2 and r.percent = 0.20,
+  -- the percentage ranking: every school starts at the 1,000-student placeholder
+  assert (select students from schools where id = s1) = 1000, 'schools start at the 1000 placeholder';
+  assert (select students from schools where id = 'free-agents') is null, 'Free agents has no student count';
+  select * into r from schools_stars('all') where school_id = s1;
+  assert r.signups = 2 and r.percent = 0.20,
     'UFHB: 2 sign-ups of 1000 students = 0.20%, got ' || r.signups || ' / ' || r.percent;
+  select count(*) into n from schools_stars('all') where rank = 1;
+  assert n = 2, 'UFHB and UAO (Coffi, Esso; Fanta left) both have 2 of 1000, so both rank 1; got ' || n;
+  assert not exists (select 1 from schools_stars('all') where school_id = 'free-agents'),
+    'Free agents must not rank on recruitment';
+  update schools set students = 500 where id = s1;
+  select * into r from schools_stars('all') where school_id = s1;
+  assert r.percent = 0.40, 'a real count replaces the placeholder, got ' || r.percent;
 
   -- the trimester
   assert 'quarter' = any (supported_periods()), 'quarter should be a supported period';
@@ -89,12 +94,13 @@ begin
     values (s1, 'Université Félix Houphouët-Boigny (UFHB)', 'Abidjan (Cocody)', null, 'university', 'public')
   on conflict (id) do update set name = excluded.name, city = excluded.city, region = excluded.region,
     kind = excluded.kind, sector = excluded.sector;
-  assert (select students from schools where id = s1) = 1000, 're-seeding must not touch student counts';
+  assert (select students from schools where id = s1) = 500, 're-seeding must not touch student counts';
 
   -- the list itself
   select count(*) into n from schools;
-  assert n = 1495, 'expected 1495 schools, have ' || n;
+  assert n = 1641, 'expected 1641 schools, have ' || n;
   assert (select count(*) from schools where kind = 'free_agents') = 1, 'exactly one Free agents';
+  assert (select count(*) from schools where id like 'upr-%' and sector = 'private') = 146, 'the 146 MESRS private universities';
 
   raise notice 'schools: all checks passed';
 end $$;
