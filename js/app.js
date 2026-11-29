@@ -1018,7 +1018,7 @@
    */
   function handleFromRow(ev) {
     var row = ev.target.closest('.lb-row, .lb-you');
-    if (!row) return;
+    if (!row || row.classList.contains('school-row')) return;
     var span = row.querySelector('.lb-handle');
     if (!span) return;
     var name = span.textContent;
@@ -1267,7 +1267,140 @@
 
   // ------------------------------------------------------------- leaderboard
 
-  var lb = { level: 'normal', period: 'all' };
+  // board: 'players' or 'schools' · scope: everyone, or just the player's school
+  var lb = { level: 'normal', period: 'all', board: 'players', scope: 'all' };
+
+  // ---------------------------------------------------------------- schools
+  //
+  // School vs school, Martin's plan for the Côte d'Ivoire launch. Every player
+  // belongs to one school, chosen with their name, and "Free agents" is there
+  // for anyone who wants none. Each school has its own board, and schools rank
+  // against each other on the average rating of their ranked players. The list
+  // is KZ.SCHOOLS, written by build-schools.js.
+
+  var FREE_AGENTS = 'free-agents';
+  var schoolIndex = null;
+
+  /** Lower case without accents, so "lycee" finds "Lycée". */
+  function fold(text) {
+    return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function schoolsList() {
+    if (!schoolIndex) {
+      schoolIndex = (KZ.SCHOOLS || []).map(function (r) {
+        return { id: r[0], name: r[1], city: r[2], kind: r[3], key: fold(r[1] + ' ' + r[2]) };
+      });
+    }
+    return schoolIndex;
+  }
+
+  function schoolById(id) {
+    var list = schoolsList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function schoolName(id) {
+    var s = schoolById(id);
+    if (!s) return '';
+    return s.kind === 'f' ? t('Free agents') : s.name;
+  }
+
+  /** Schools whose name or town holds every word typed. Universities come first. */
+  function findSchools(query, max) {
+    var words = fold(query).split(/[^a-z0-9]+/).filter(Boolean);
+    if (!words.length) return [];
+    var out = [], list = schoolsList();
+    for (var i = 0; i < list.length && out.length < max; i++) {
+      var s = list[i];
+      if (s.kind === 'f') continue;
+      if (words.every(function (w) { return s.key.indexOf(w) !== -1; })) out.push(s);
+    }
+    return out;
+  }
+
+  function formatDay(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString(L.lang() === 'fr' ? 'fr-FR' : 'en-GB',
+      { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  /** The picker. Resolves to a school id, or null if the player backs out. */
+  function pickSchool(opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      function done(id) { closeModal(); resolve(id); }
+      function option(s) {
+        return '<li><button type="button" class="school-opt" data-school="' + escapeHtml(s.id) + '">' +
+          '<span class="school-name">' + escapeHtml(s.kind === 'f' ? t('Free agents') : s.name) + '</span>' +
+          (s.city ? '<span class="school-city">' + escapeHtml(s.city) + '</span>' : '') +
+          (s.kind === 'f' ? '<span class="school-city">' + t('No school, or not a student') + '</span>' : '') +
+        '</button></li>';
+      }
+      openModal(
+        '<h2>' + t('Choose your school') + '</h2><div class="modal-body">' +
+        '<p>' + t('Your matches count for your school too.') + '</p>' +
+        '<input id="school-input" class="text-input" autocomplete="off" autocapitalize="off" spellcheck="false" ' +
+          'placeholder="' + escapeHtml(t('School or town')) + '">' +
+        '<ul class="school-results" id="school-results"></ul>' +
+        '<p class="hint">' + t('You can change school three months after you sign up.') + '</p></div>',
+        opts.required ? [] : [{ label: t('Cancel'), onClick: function () { done(null); } }]
+      );
+      var input = $('#school-input'), list = $('#school-results');
+      function show() {
+        var q = input.value.trim();
+        var found = findSchools(q, 8);
+        var html = found.map(option).join('');
+        if (!q) html = '<li class="school-note">' + t('Type your school’s name, or its town.') + '</li>';
+        else if (!found.length) html = '<li class="school-note">' + t('No school found. Try a shorter word, or the town.') + '</li>';
+        list.innerHTML = html + option(schoolById(FREE_AGENTS));
+      }
+      input.addEventListener('input', show);
+      list.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-school]');
+        if (b) done(b.getAttribute('data-school'));
+      });
+      show();
+      setTimeout(function () { if (input) input.focus(); }, 60);
+    });
+  }
+
+  /** Choose or change the player's school, saying plainly if a change must wait. */
+  function chooseSchool() {
+    return pickSchool().then(function (id) {
+      if (!id) return null;
+      return C.setSchool(C.handle(), id).then(function (res) {
+        if (res.status === 'too_soon') {
+          openModal('<h2>' + t('Not yet') + '</h2><div class="modal-body"><p>' +
+            t('You can change school from {date}.', { date: formatDay(res.changeableAt) }) + '</p></div>',
+            [{ label: t('Close'), cls: 'btn-gold', onClick: closeModal }]);
+          return null;
+        }
+        return id;
+      }, function (err) {
+        console.warn('school not saved:', err);
+        openModal('<h2>' + t('Choose your school') + '</h2><div class="modal-body"><p>' +
+          t('Could not save your school just now. Please try again in a moment.') + '</p></div>',
+          [{ label: t('Close'), cls: 'btn-gold', onClick: closeModal }]);
+        return null;
+      });
+    });
+  }
+
+  /** The line under the board buttons: your school, and the door to change it. */
+  function renderSchoolLine() {
+    var el = $('#lb-school-line');
+    if (!el) return;
+    if (!C.handle()) { el.hidden = true; return; }
+    el.hidden = false;
+    var mine = C.school();
+    el.innerHTML = mine
+      ? '<span>' + t('My school: <b>{name}</b>', { name: escapeHtml(schoolName(mine)) }) + '</span> ' +
+        '<button class="btn btn-sm btn-ghost" id="btn-change-school">' + t('Change') + '</button>'
+      : '<button class="btn btn-sm btn-gold" id="btn-change-school">' + t('Choose your school') + '</button>';
+  }
 
   function syncLeaderboardTabs() {
     $all('[data-lb-level]').forEach(function (b) {
@@ -1290,10 +1423,30 @@
     state.hidden = false;
     state.textContent = t('Loading…');
 
+    $('#screen-leaderboard').querySelectorAll('[data-board]').forEach(function (b) {
+      var on = lb.board === 'schools' ? b.dataset.board === 'schools' : b.dataset.board === 'skill';
+      b.setAttribute('aria-pressed', String(on));
+    });
+    var school = C.school();
+    if (!school) lb.scope = 'all';
+    $('#lb-scope').hidden = lb.board !== 'players' || !school;
+    $all('[data-lb-scope]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lbScope === lb.scope));
+    });
+    renderSchoolLine();
+
+    if (lb.board === 'schools') { loadSchoolsBoard(rows, state); return; }
+
     var mine = C.handle();
-    C.leaderboard(lb.level, lb.period, 100).then(function (list) {
+    var mySchoolOnly = lb.scope === 'school';
+    var request = mySchoolOnly
+      ? C.schoolBoard(school, lb.level, lb.period, 100)
+      : C.leaderboard(lb.level, lb.period, 100);
+    request.then(function (list) {
       if (!list || !list.length) {
-        state.textContent = t('No one has qualified for this board yet. Three matches puts you on it.');
+        state.textContent = mySchoolOnly
+          ? t('No one at your school has qualified yet. Three matches puts you on it.')
+          : t('No one has qualified for this board yet. Three matches puts you on it.');
         return;
       }
       state.hidden = true;
@@ -1308,7 +1461,7 @@
       }).join('');
 
       // pin the player's own line, wherever they rank
-      if (mine && !list.some(function (r) { return r.handle.toLowerCase() === mine.toLowerCase(); })) {
+      if (mine && !mySchoolOnly && !list.some(function (r) { return r.handle.toLowerCase() === mine.toLowerCase(); })) {
         return C.standing(mine, lb.level, lb.period).then(function (row) {
           if (!row) return;
           you.hidden = false;
@@ -1325,6 +1478,33 @@
       state.hidden = false;
       state.textContent = err.status === 404 || /schema cache|does not exist/i.test(err.message)
         ? t('The leaderboard is not open yet. It arrives shortly.')
+        : t('Could not load the leaderboard just now. Please try again in a moment.');
+    });
+  }
+
+  /** School vs school on skill: each school's ranked players, averaged. */
+  function loadSchoolsBoard(rows, state) {
+    var mine = C.school();
+    C.schoolsBoard(lb.level, lb.period, 100).then(function (list) {
+      if (!list || !list.length) {
+        state.textContent = t('No school has a ranked player yet. Three matches puts you and your school on it.');
+        return;
+      }
+      state.hidden = true;
+      rows.innerHTML = list.map(function (r) {
+        return '<li class="lb-row school-row' + (r.school_id === mine ? ' me' : '') + '">' +
+          '<span class="lb-rank">' + r.rank + '</span>' +
+          '<span class="lb-handle">' + escapeHtml(r.name) +
+            (r.city ? '<small class="school-city">' + escapeHtml(r.city) + '</small>' : '') + '</span>' +
+          '<span class="lb-rating">' + Number(r.rating).toFixed(2) + '</span>' +
+          '<span class="lb-played">' + t(Number(r.players) === 1 ? '{n} player' : '{n} players', { n: r.players }) + '</span>' +
+        '</li>';
+      }).join('');
+    }).catch(function (err) {
+      console.warn('schools board unavailable:', err);
+      state.hidden = false;
+      state.textContent = err.status === 404 || /schema cache|does not exist/i.test(err.message || '')
+        ? t('School vs school is not open yet. It arrives shortly.')
         : t('Could not load the leaderboard just now. Please try again in a moment.');
     });
   }
@@ -1447,8 +1627,14 @@
       '</ul>';
   }
 
+  var starsPeriod = 'all';
+
   function loadStars() {
     renderInvite();
+    $all('[data-stars-period]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.starsPeriod === starsPeriod));
+    });
+    loadSchoolsStars();
 
     var rows = $('#stars-rows'), state = $('#stars-state'), you = $('#stars-you');
     rows.innerHTML = '';
@@ -1458,7 +1644,7 @@
 
     var mine = C.handle();
 
-    C.stars('all', 100).then(function (list) {
+    C.stars(starsPeriod, 100).then(function (list) {
       if (!list || !list.length) {
         state.textContent = t('Nobody has earned a recruit yet. The first link shared could put a name here.');
       } else {
@@ -1477,7 +1663,7 @@
       // A player with no recruits yet is exactly the one who needs to see how
       // the board works, so their own line is shown whether they rank or not.
       if (mine && (!list || !list.some(function (r) { return r.handle.toLowerCase() === mine.toLowerCase(); }))) {
-        C.myStars(mine, 'all').then(function (row) {
+        C.myStars(mine, starsPeriod).then(function (row) {
           if (!row) return;
           you.hidden = false;
           you.innerHTML = '<span class="lb-rank">' + (Number(row.rank) > 0 ? row.rank : '—') + '</span>' +
@@ -1501,6 +1687,31 @@
       $('#stars-me').hidden = true;
       $('#stars-kit').hidden = true;
     }
+  }
+
+  /**
+   * School vs school on recruitment: new players in the period as a share of
+   * each school's students. It needs the Ministry's student numbers, so until
+   * a school has one the panel stays out of sight rather than show guesses.
+   */
+  function loadSchoolsStars() {
+    var box = $('#stars-schools');
+    var mine = C.school();
+    C.schoolsStars(starsPeriod, 50).then(function (list) {
+      if (!list || !list.length) { box.hidden = true; return; }
+      box.hidden = false;
+      box.innerHTML = '<h2>' + t('School vs school') + '</h2>' +
+        '<p class="hint">' + t('New players in this period, as a share of each school’s students.') + '</p>' +
+        '<ol class="lb-rows">' + list.map(function (r) {
+          return '<li class="lb-row school-row' + (r.school_id === mine ? ' me' : '') + '">' +
+            '<span class="lb-rank">' + r.rank + '</span>' +
+            '<span class="lb-handle">' + escapeHtml(r.name) +
+              (r.city ? '<small class="school-city">' + escapeHtml(r.city) + '</small>' : '') + '</span>' +
+            '<span class="lb-rating">' + Number(r.percent).toFixed(2) + '%</span>' +
+            '<span class="lb-played">' + r.signups + ' / ' + r.students + '</span>' +
+          '</li>';
+        }).join('') + '</ol>';
+    }, function () { box.hidden = true; });
   }
 
   function openStars() {
@@ -1565,7 +1776,8 @@
       (settings.arena === 'global'
         ? t('Beat the Kwanza AI and submit the match.')
         : t('Ranked play is off — switch to Global when you press Play.')) +
-      '</span>';
+      '</span>' +
+      (C.school() ? '' : '<button class="btn btn-sm btn-gold" id="btn-pick-school">' + t('Choose your school') + '</button>');
   }
 
   function claimName() {
@@ -1665,7 +1877,7 @@
   function revealSupportedPeriods() {
     C.periods().then(function (list) {
       list.forEach(function (p) {
-        $all('[data-home-period="' + p + '"], [data-lb-period="' + p + '"]').forEach(function (b) {
+        $all('[data-home-period="' + p + '"], [data-lb-period="' + p + '"], [data-stars-period="' + p + '"]').forEach(function (b) {
           b.hidden = false;
         });
       });
@@ -1733,7 +1945,14 @@
               if (!free) { note.textContent = t('That name is taken. Try another.'); return; }
               C.setHandle(name);
               closeModal();
-              resolve(name);
+              if (C.school()) { resolve(name); return; }
+              // Martin: the school is picked at sign-up. The player has no row
+              // on the server yet, so the choice is kept on the device and goes
+              // up with their first ranked match.
+              pickSchool({ required: true }).then(function (id) {
+                if (id) C.setSchool(null, id);
+                resolve(name);
+              });
             }).catch(function (e) { note.textContent = e.message; });
           } }
         ]
@@ -1891,12 +2110,14 @@
     function openLeaderboard() {
       lb.level = homeLevel();
       lb.period = homePeriod;
+      lb.board = 'players';
       showScreen('screen-leaderboard');
       loadLeaderboard();
     }
     $('#btn-home-board-more').addEventListener('click', openLeaderboard);
     $('#home-board-cta').addEventListener('click', function (ev) {
       if (ev.target.closest('#btn-claim-name')) claimName();
+      if (ev.target.closest('#btn-pick-school')) chooseSchool().then(renderHomeCta);
     });
     $('#home-board-rows').addEventListener('click', openLeaderboard);
     $('#home-resume').addEventListener('click', function (ev) {
@@ -1929,8 +2150,10 @@
     // The two boards, and the way between them.
     $all('[data-board]').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (b.dataset.board === 'stars') openStars();
-        else { showScreen('screen-leaderboard'); loadLeaderboard(); }
+        if (b.dataset.board === 'stars') { openStars(); return; }
+        lb.board = b.dataset.board === 'schools' ? 'schools' : 'players';
+        showScreen('screen-leaderboard');
+        loadLeaderboard();
       });
     });
     $('#btn-stars-back').addEventListener('click', function () { showScreen('screen-home'); });
@@ -1945,6 +2168,15 @@
     });
     $all('[data-lb-period]').forEach(function (b) {
       b.addEventListener('click', function () { lb.period = b.dataset.lbPeriod; loadLeaderboard(); });
+    });
+    $all('[data-lb-scope]').forEach(function (b) {
+      b.addEventListener('click', function () { lb.scope = b.dataset.lbScope; loadLeaderboard(); });
+    });
+    $all('[data-stars-period]').forEach(function (b) {
+      b.addEventListener('click', function () { starsPeriod = b.dataset.starsPeriod; loadStars(); });
+    });
+    $('#lb-school-line').addEventListener('click', function (ev) {
+      if (ev.target.closest('#btn-change-school')) chooseSchool().then(loadLeaderboard);
     });
 
     // mode select

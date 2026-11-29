@@ -294,8 +294,16 @@
              matter equally. -->
         <div class="seg" style="margin-bottom:8px">
           <button class="btn btn-sm" data-board="skill" aria-pressed="true">Skill</button>
+          <button class="btn btn-sm" data-board="schools">Schools</button>
           <button class="btn btn-sm" data-board="stars">KwanzaStars</button>
         </div>
+
+        <!-- School vs school: your school's own board, and the door to change school. -->
+        <div class="seg" id="lb-scope" style="margin-bottom:8px" hidden>
+          <button class="btn btn-sm" data-lb-scope="all" aria-pressed="true">Everyone</button>
+          <button class="btn btn-sm" data-lb-scope="school">My school</button>
+        </div>
+        <p class="hint school-line" id="lb-school-line" hidden></p>
 
         <div class="seg" style="margin-bottom:8px">
           <button class="btn btn-sm" data-lb-level="easy">Beginner</button>
@@ -331,9 +339,18 @@
         <h2>KwanzaStars</h2>
         <p class="hint">The second board. This one ranks who brings players in, not who plays best. Tap your own name to see everyone you invited in My Team.</p>
 
-        <div class="seg">
+        <div class="seg" style="margin-bottom:8px">
           <button class="btn btn-sm" data-board="skill">Skill</button>
+          <button class="btn btn-sm" data-board="schools">Schools</button>
           <button class="btn btn-sm" data-board="stars" aria-pressed="true">KwanzaStars</button>
+        </div>
+        <!-- Martin's periods for recruitment, the trimester among them. -->
+        <div class="seg">
+          <button class="btn btn-sm" data-stars-period="week">Week</button>
+          <button class="btn btn-sm" data-stars-period="month">Month</button>
+          <button class="btn btn-sm" data-stars-period="quarter" hidden>Quarter</button>
+          <button class="btn btn-sm" data-stars-period="year">Year</button>
+          <button class="btn btn-sm" data-stars-period="all" aria-pressed="true">All time</button>
         </div>
       </div>
 
@@ -348,6 +365,10 @@
         <ol class="lb-rows" id="stars-rows"></ol>
         <div class="lb-you" id="stars-you" hidden></div>
       </div>
+
+      <!-- School vs school on recruitment. Out of sight until schools have
+           student numbers to measure against. -->
+      <div class="panel" id="stars-schools" hidden></div>
 
       <div class="panel" id="stars-kit" hidden></div>
 
@@ -375,4 +396,5 @@
 <script src="js/cloud.js"></script>
 <script src="js/celebrate.js"></script>
 <script src="js/render.js"></script>
+<script src="js/schools.js"></script>
 <script src="js/app.js"></script>

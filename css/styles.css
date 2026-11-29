@@ -1218,3 +1218,22 @@ h1, h2, h3 { font-family: var(--ui-font); font-weight: 800; margin: 0; letter-sp
 /* Room above the first panel so the corner switch never sits on it. */
 .scroll-body { padding-top: calc(env(safe-area-inset-top, 0px) + 54px); }
 .lang-inline .lang-btn { min-width: 34px; padding: 0 8px; min-height: 36px; }
+
+/* ------------------------------------------------------ school vs school */
+.school-results, .modal-body .school-results { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; }
+.school-opt {
+  appearance: none; width: 100%; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 2px;
+  min-height: var(--tap); padding: 9px 12px;
+  border: 1px solid rgba(247,243,233,.14); border-radius: 11px;
+  background: rgba(247,243,233,.04); color: var(--ivory);
+}
+.school-opt:hover, .school-opt:focus-visible { border-color: var(--gold); outline: none; }
+.school-name { font: 700 13.5px/1.3 var(--ui-font); }
+.school-city { font-size: 11.5px; color: rgba(247,243,233,.55); }
+.school-note { font-size: 12.5px; color: rgba(247,243,233,.55); padding: 4px 2px; }
+.lb-handle .school-city { display: block; font-family: var(--body-font); font-weight: 400; }
+.school-row .lb-handle { white-space: normal; }
+.school-row .lb-played { white-space: nowrap; }
+.school-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.school-line b { color: var(--gold-lift); }

@@ -87,6 +87,58 @@
     return location.origin + location.pathname + '?ref=' + encodeURIComponent(who);
   }
   function setHandle(h) { save({ handle: h }); }
+
+  // ------------------------------------------------------------- the school
+  //
+  // Chosen with the name and kept on the device, so it can ride along with the
+  // first ranked match the way an invite does. Once the player exists on the
+  // server, set_school is the only way to change it, and it holds the
+  // three-month rule.
+
+  function school() { return load().school || null; }
+
+  /**
+   * Choose or change school. Resolves to {status, changeableAt}:
+   *   'ok'        saved, here and (if the player exists yet) on the server
+   *   'too_soon'  the server refused a change; changeableAt says from when
+   * A player the server has not met yet, or a database without schools yet,
+   * keeps the choice on the device; it reaches the server with their match.
+   */
+  function setSchool(name, id) {
+    if (!name) { save({ school: id }); return Promise.resolve({ status: 'ok' }); }
+    return rpc('set_school', { p_handle: name, p_device_id: deviceId(), p_school: id }).then(function (rows) {
+      var row = (rows && rows[0]) || {};
+      if (row.status === 'too_soon') {
+        if (row.school_id) save({ school: row.school_id });
+        return { status: 'too_soon', changeableAt: row.changeable_at };
+      }
+      save({ school: id });
+      return { status: 'ok', changeableAt: row.changeable_at || null };
+    }, function (err) {
+      if (err.status === 404 || /schema cache|does not exist/i.test(err.message || '')) {
+        save({ school: id });
+        return { status: 'ok' };
+      }
+      throw err;
+    });
+  }
+
+  /** What the server holds for this player: their school and its change date. */
+  function mySchool(name) {
+    return rpc('my_school', { p_handle: name }).then(function (rows) { return (rows && rows[0]) || null; });
+  }
+
+  function schoolBoard(id, level, period, limit) {
+    return rpc('school_leaderboard', { p_school: id, p_level: level, p_period: period || 'all', p_limit: limit || 100 });
+  }
+
+  function schoolsBoard(level, period, limit) {
+    return rpc('schools_leaderboard', { p_level: level, p_period: period || 'all', p_limit: limit || 100 });
+  }
+
+  function schoolsStars(period, limit) {
+    return rpc('schools_stars', { p_period: period || 'all', p_limit: limit || 100 });
+  }
   function forget() {
     try { localStorage.removeItem(STORE); } catch (e) {}
   }
@@ -238,7 +290,8 @@
         roundsToWin: state.roundsToWin,
         humanSide: humanSide,
         actionLog: state.actionLog,
-        ref: referrer()
+        ref: referrer(),
+        school: school()
       })
     });
   }
@@ -262,7 +315,13 @@
     referralLink: referralLink,
     stars: stars,
     myStars: myStars,
-    kitStatus: kitStatus
+    kitStatus: kitStatus,
+    school: school,
+    setSchool: setSchool,
+    mySchool: mySchool,
+    schoolBoard: schoolBoard,
+    schoolsBoard: schoolsBoard,
+    schoolsStars: schoolsStars
   };
 
   // Catch the invite before anything else has a chance to rewrite the URL.

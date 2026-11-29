@@ -101,6 +101,10 @@ Deno.serve(async (req) => {
   // cost somebody the match they just finished.
   const ref = String(body?.ref ?? "").normalize("NFC").trim();
   const refValid = !!ref && HANDLE.test(ref) && ref.toLowerCase() !== handle.toLowerCase();
+  // The school chosen with the name. Only its shape is checked here; the
+  // foreign key decides whether it exists.
+  const school = String(body?.school ?? "").trim();
+  const schoolValid = /^[A-Za-z0-9_-]{2,40}$/.test(school);
 
   if (!HANDLE.test(handle)) {
     return json({ error: "A name must be 3–16 letters, numbers or underscores." }, 400);
@@ -155,6 +159,17 @@ Deno.serve(async (req) => {
     }
     playerId = existing.id;
     await db.from("players").update({ seen_at: new Date().toISOString() }).eq("id", playerId);
+    // A player who chose a school before ever reaching the server, or before
+    // schools existed, gets it recorded now. Only a first choice is made here:
+    // `.is("school_id", null)` leaves an existing school alone, so a change
+    // still goes through set_school and its three-month rule. Any error (no
+    // such column yet, no such school) is ignored; the match matters more.
+    if (schoolValid) {
+      const { error: schoolErr } = await db.from("players")
+        .update({ school_id: school, school_set_at: new Date().toISOString() })
+        .eq("id", playerId).is("school_id", null);
+      if (schoolErr) console.warn("school not recorded:", schoolErr.code, schoolErr.message);
+    }
   } else {
     // A referrer is recorded once, here, and never afterwards — the database
     // enforces that with a trigger as well. Recording it at any later point
@@ -179,9 +194,22 @@ Deno.serve(async (req) => {
     // along with every match until the day the column exists.
     let created: { id: string } | null = null;
     let insertErr: any = null;
+    // The school is optional in the same way as the recruiter: an unknown
+    // school (23503) or a database without schools yet (42703) records the
+    // player without one rather than losing the match.
+    const withSchool = schoolValid
+      ? { handle, device_id: deviceId, referred_by: referredBy, school_id: school, school_set_at: new Date().toISOString() }
+      : { handle, device_id: deviceId, referred_by: referredBy };
     ({ data: created, error: insertErr } = await db
-      .from("players").insert({ handle, device_id: deviceId, referred_by: referredBy })
+      .from("players").insert(withSchool)
       .select("id").single());
+
+    if (insertErr && schoolValid && (insertErr.code === "42703" || insertErr.code === "23503")) {
+      console.warn("school not recorded on sign-up:", insertErr.code, insertErr.message);
+      ({ data: created, error: insertErr } = await db
+        .from("players").insert({ handle, device_id: deviceId, referred_by: referredBy })
+        .select("id").single());
+    }
 
     if (insertErr && insertErr.code === "42703") {
       console.warn("players.referred_by is not in the database yet; recording without it");
